@@ -22,7 +22,31 @@ If we call something Euclidean, we need to define so called length and angle, so
 A Real Linear Space with an Inner product is called an Euclidean Space, and every inner product comes with an induced norm,
 $\left\| x \right\| = \sqrt{(x,x)}$
 and we can obtain the Cauchy-Schwartz Inequality
+\begin{theorem}{Cauchy-Schwartz Inequality}
+ Let V be a Euclidean Space, using the induced norm, $\forall x,y \in V$, it follows
 \[|(x,y)| \leq \left\| x \right\|\left\| y \right\|\]
+
+\end{theorem}
+Idea: The proof is done by using the positivity of inner product of a vector with itself, the idea is to construct soemthing leading to a polynomial of $t \in \mathbb{R}$, so that it's has at most 1 root
+\begin{proof}
+$\forall x, y \in V, t\in \mathbb{R}$, Let $z = tx + y$
+$$P(t) = (z,z) = (tx +y,tx +y) \geq 0$$
+Expand, we get
+$$(tx,tx + y)+(y,tx+y)=(tx,tx)+(tx,y)+(y,tx)+(y,y)= t^{2}(x,x) + 2t(x,y) + (y,y) \geq 0 $$
+As $P(t) \geq 0$, thus, $P(t)$ has at most 1 root, so
+$$(2(x,y))^{2}-4(x,x)(y,y) \leq 0$$
+$$4(x,y)^{2} \leq 4(x,x)(y,y)$$
+$$\sqrt{(x,y)^{2}} \leq \sqrt{(x,x)(y,y)}$$
+$$|(x,y)|\leq\left\| x \right\|\left\| y \right\|$$
+\end{proof}
 \section{Orthogonality}
-
-
+\begin{definition}{Orthogonality}
+  A subset S of Euclidean Space V is \textbf{Orthogonal} if $(x,y)=0,\forall x,y \land x \neq y \in S$ \\ \textbf{Orthonormal} if $\forall x, \left\| x \right\|=1$
+\end{definition}
+\begin{property}
+  An orthogonal set of non-zero element is linear independent 
+\end{property} 
+\begin{property}
+  Let V be a  Euclidean Space, $\{x_{1},\dots,x_{n}\}$ is a Orthogonal basis 
+  $$\forall z \in V, z = \sum_{i=0}^{n}(\frac{(z,x_{i})}{(x_{i},x_{i})})x_{i}$$
+\end{property}
