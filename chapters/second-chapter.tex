@@ -50,3 +50,13 @@ $$|(x,y)|\leq\left\| x \right\|\left\| y \right\|$$
   Let V be a  Euclidean Space, $\{x_{1},\dots,x_{n}\}$ is a Orthogonal basis 
   $$\forall z \in V, z = \sum_{i=0}^{n}(\frac{(z,x_{i})}{(x_{i},x_{i})})x_{i}$$
 \end{property}
+Goal: Construct a Orthogonal Basis
+\begin{theorem}{Gram Schmidt Orthogonalization}
+  ${x_{1},\dots,x_{n}}$ is a basis of V, \\
+  1. Take $y_{1} = x_{1}$ \\
+  2. $y_{2} = y_{2} - ay_{1}$ and we want $(y_{1},y_{2})$
+  $$(y_{1},y_{2}) = (y_{1},x_{2}-ay_{1}) = 0 \Rightarrow a_{1} = \frac{(y_{1},x_{2})}{(y_{1},y_{1})}$$
+  So, $y_{2} = x_{2} - \frac{(x_{2},y_{1})}{(y_{1},y_{1})}$
+
+  
+\end{theorem}
