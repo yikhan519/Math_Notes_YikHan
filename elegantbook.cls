@@ -1197,6 +1197,7 @@
 \newenvironment{conclusion}{\par\noindent\textbf{\color{third}\conclusionname} \citshape}{\par}
 \newenvironment{property}{\par\noindent\textbf{\color{third}\propertyname} \citshape}{\par}
 \newenvironment{custom}[1]{\par\noindent\textbf{\color{third} #1} \citshape}{\par}
+\newenvironment{motivation}{\par\noindent\textbf{\color{third}Motivation} \citshape}{\par}
 
 \RequirePackage{multicol}
 \tcbset{

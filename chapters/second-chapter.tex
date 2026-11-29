@@ -37,7 +37,7 @@ As $P(t) \geq 0$, thus, $P(t)$ has at most 1 root, so
 $$(2(x,y))^{2}-4(x,x)(y,y) \leq 0$$
 $$4(x,y)^{2} \leq 4(x,x)(y,y)$$
 $$\sqrt{(x,y)^{2}} \leq \sqrt{(x,x)(y,y)}$$
-$$|(x,y)|\leq\left\| x \right\|\left\| y \right\|$$
+\[|(x,y)|\leq\left\| x \right\|\left\| y \right\| \qedhere\]
 \end{proof}
 \section{Orthogonality}
 \begin{definition}{Orthogonality}
@@ -52,11 +52,78 @@ $$|(x,y)|\leq\left\| x \right\|\left\| y \right\|$$
 \end{property}
 Goal: Construct a Orthogonal Basis
 \begin{theorem}{Gram Schmidt Orthogonalization}
-  ${x_{1},\dots,x_{n}}$ is a basis of V, \\
-  1. Take $y_{1} = x_{1}$ \\
-  2. $y_{2} = y_{2} - ay_{1}$ and we want $(y_{1},y_{2})$
-  $$(y_{1},y_{2}) = (y_{1},x_{2}-ay_{1}) = 0 \Rightarrow a_{1} = \frac{(y_{1},x_{2})}{(y_{1},y_{1})}$$
-  So, $y_{2} = x_{2} - \frac{(x_{2},y_{1})}{(y_{1},y_{1})}$
-
-  
+  $\{x_{1},\dots,x_{n}\}$ is a basis of V,
+  \begin{enumerate}
+    \item Take $y_{1} = x_{1}$
+    \item $y_{2} = x_{2} - a_{1}y_{1}$ and we want $(y_{1},y_{2})$
+      \[(y_{1},y_{2}) = (y_{1},x_{2}-a_{1}y_{1}) = 0 \Rightarrow a_{1} = \frac{(y_{1},x_{2})}{(y_{1},y_{1})}\]
+      So, $y_{2} = x_{2} - \dfrac{(x_{2},y_{1})}{(y_{1},y_{1})}y_{1}$
+    \item $y_{3} = x_{3}-a_{2}y_{1}-a_{3}y_{2}$ an we want $(y_{1},y_{3}) = (y_{2},y_{3}) = 0$
+      \[(y_{1},y_{3}) = (y_{1},x_{3}-a_{2}y_{1}-a_{3}y_{2}) = 0 \Rightarrow a_{2} = \frac{(y_{1},x_{3})}{(y_{1},y_{1})}\]
+      Similarly, we can derive $a_{3} = \dfrac{(y_{2},x_{3})}{(y_{2},y_{2})}$ \\
+      Thus, \[y_{3} = x_{3} - \frac{(y_{1},x_{3})}{(y_{1},y_{1})}y_{1}-\frac{(y_{2},x_{3})}{(y_{2},y_{2})}y_{2}\]
+  \end{enumerate}
+  Repeat this process,
+  \begin{align*}
+    y_{k} &= x_{k} - \frac{(y_{1},x_{k})}{(y_{1},y_{1})}y_{1}-\dots-\frac{(y_{k-1},x_{k})}{(y_{k-1},y_{k-1})}y_{k-1} \\
+          &= x_{k} - \sum_{i = 1}^{k-1}\frac{(y_{i},x_{k})}{(y_{i},y_{i})}y_{i}
+  \end{align*}
 \end{theorem}
+\newpage
+\section{Best Approximation}
+\begin{motivation}
+  By best approximation, Let V be a Euclidean Space, S be a finite-dimensional subspace of V
+  for $x \in V$, we want to find a $y \in S$ and minimize $\left\| x - y \right\|$ using the induced norm
+  $$y^{*} = argmin\left\| x -y \right\|, \forall y \in S$$ 
+  For this goal, we need to introduce $S^{\perp}$ and Orthogonal Decomposition theorem
+  
+\end{motivation}
+\begin{definition}{$S^{\perp}$}
+  A vector v is Orthogonal to Set S if $(v,s)=0,\forall s \in S$
+  $$S^{\perp}\overset{\text{def}}{=}\{\, v \in V \mid v \text{ is Orthogonal to }S \,\}$$
+\end{definition}
+\begin{theorem}{Orthogonal Decomposition Theorem}
+  Let $S\subseteq V$ be a finite-dimensional subspace, then $\forall x \in V$
+  x can be uniquely represented as $x = s + s^{\perp}$, where $s \in S, s^{\perp} \in S^{\perp}$ \\
+  Also, $\left\| x \right\|^{2} = \left\| s \right\|^{2} + \left\| s^{\perp} \right\|^{2}$
+\end{theorem}
+\begin{proof}
+  Let $\{q_{1},\dots,q_{k}\}$ be an orthonormal basis of S (by Gram Schmidt), where $\dim S = k$ \\
+  Given $x \in V$, let $s = \sum_{i = 1}^{k}(x,q_{i})q_{i}$ and $s^{\perp} = x - s$ \\
+  Clearly, $s \in S$ and $s +s^{\perp} = x$ \\
+  NTS: $s^{\perp} \in S^{\perp} \iff (s^{\perp},q_{j}) = 0, \forall j = 1,\dots,k$,
+  since every vector in S is a linear combination of $q_{1},\dots,q_{k}$
+  \begin{align*}
+    (s^{\perp},q_{j}) &= (x - s,q_{j}) = (x,q_{j})-(s,q_{j}) \\
+                      &= (x,q_{j}) - \left(\sum_{i = 1}^{k}(x,q_{i})q_{i},q_{j}\right) = (x,q_{j})-((x,q_{j})q_{j},q_{j}) \\
+                      &= (x,q_{j})-(x,q_{j})(q_{j},q_{j}) = (x,q_{j}) - (x,q_{j}) = 0
+  \end{align*}
+  So $s^{\perp} \in S^{\perp}$ \\
+  Uniqueness: suppose $x = s_{1} + s_{1}^{\perp} = s_{2} + s_{2}^{\perp}$, then
+  \[s_{1} - s_{2} = s_{2}^{\perp} - s_{1}^{\perp} \in S \cap S^{\perp}\]
+  For $v \in S \cap S^{\perp}$, $(v,v) = 0 \Rightarrow v = O$, so $s_{1} = s_{2}$ and $s_{1}^{\perp} = s_{2}^{\perp}$ \\
+  Norm: since $(s,s^{\perp}) = 0$,
+  \[\left\| x \right\|^{2} = (s+s^{\perp},s+s^{\perp}) = (s,s) + 2(s,s^{\perp}) + (s^{\perp},s^{\perp}) = \left\| s \right\|^{2} + \left\| s^{\perp} \right\|^{2} \qedhere\]
+\end{proof}
+\begin{definition}{Projection}
+  The unique $s$ in the decomposition $x = s + s^{\perp}$ is called the projection of x onto S, denoted by $\operatorname{proj}_{S}(x)$.
+  For an orthogonal basis $\{y_{1},\dots,y_{k}\}$ of S,
+  \[\operatorname{proj}_{S}(x) = \sum_{i=1}^{k}\frac{(x,y_{i})}{(y_{i},y_{i})}y_{i}\]
+  If the basis is orthonormal, this reduces to $\sum_{i=1}^{k}(x,q_{i})q_{i}$.
+\end{definition}
+\begin{theorem}{Best Approximation}
+  The projection of x onto S is the best Approximation using the induced norm of x in S
+  \[\left\| x -s \right\| \leq \left\| x - t\right\|, \forall t \in S\]
+  equality iff $s = t$
+\end{theorem}
+\begin{proof}
+  Let $x = s + s^{\perp}$ \\
+  $x -t = (x-s)+(s-t)$, where $x-s\in S^{\perp} \land s-t \in S$ \\
+  Thus, $(x-s,s-t) = 0$
+  \begin{align*}
+    \left\| x - t\right\|^{2} &= (x-t,x-t) = ((x-s)+(s-t),(x-s)+(s-t)) \\
+                             &= (x-s,x-s) + 0 + (s-t,s-t) \Rightarrow \left\| x - t \right\|^{2} = \left\| x -s\right\|^{2} + \left\| s -t\right\|^{2}
+  \end{align*}
+  So, $\left\| x -t\right\|^{2} \geq \left\| x -s\right\|^{2} \Rightarrow \left\| x -s\right\|\leq\left\| x -t \right\|$
+  \\ Equality when $\left\| s - t \right\| = 0 \Rightarrow s -t = 0, s = t$ \qedhere
+\end{proof}
